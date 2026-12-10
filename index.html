@@ -1,0 +1,945 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Deekshitha Chikkala — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  :root{
+    color-scheme:light;
+    --bg:#fff9fb; --card:#ffffff; --ink:#33262f; --muted:#7a6577; --line:#f6dce9;
+    --pink:#ffe0ee; --pink-d:#b02a68; --peach:#ffe9d9; --peach-d:#a8541c;
+    --lav:#eee8ff; --lav-d:#5546a8; --sky:#e0f2ff; --sky-d:#1c5f96;
+    --mint:#ddf6e9; --mint-d:#146c47; --lemon:#fff3c9; --lemon-d:#7d6200;
+    --rose-soft:#fff3f8; --shadow:0 10px 28px rgba(194,67,126,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+  h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+  a{color:var(--pink-d)}
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-radius:28px;padding:34px 28px 28px;margin-top:6px;
+    background:linear-gradient(120deg,var(--pink) 0%,var(--peach) 34%,var(--lav) 68%,var(--sky) 100%);
+    box-shadow:var(--shadow)}
+  .hero h1{font-size:clamp(2.1rem,6vw,3.4rem);color:#33202e}
+  .hero .role{font-weight:900;font-size:clamp(1.05rem,2.8vw,1.35rem);letter-spacing:.02em;margin-top:6px;color:#7a204e}
+  .hero .loc{font-weight:700;margin-top:4px;color:#5b3550}
+  .contacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .contacts a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;
+    background:rgba(255,255,255,.95);color:#7a204e;text-decoration:none;font-weight:800;font-size:.92rem;
+    box-shadow:0 3px 10px rgba(0,0,0,.07)}
+  .contacts a:hover{text-decoration:underline}
+  /* ---------- Page tabs ---------- */
+  .tabs{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 6px;position:sticky;top:10px;z-index:30;
+    background:var(--bg);padding:8px 6px;border-radius:999px}
+  .tab-btn{display:inline-flex;align-items:center;min-height:42px;padding:9px 20px;border-radius:999px;
+    font-family:inherit;font-weight:900;font-size:.92rem;color:var(--ink);cursor:pointer;
+    border:2px solid var(--line);background:var(--card);transition:box-shadow .15s ease,border-color .15s ease}
+  .tab-btn[data-page="summary"]{background:var(--pink)}
+  .tab-btn[data-page="experience"]{background:var(--lav)}
+  .tab-btn[data-page="projects"]{background:var(--sky)}
+  .tab-btn[data-page="skills"]{background:var(--mint)}
+  .tab-btn[data-page="education"]{background:var(--lemon)}
+  .tab-btn.active{border-color:var(--ink);box-shadow:0 4px 14px rgba(51,38,47,.18)}
+  /* ---------- Pages ---------- */
+  .page{display:none}
+  .page.active{display:block}
+  .page section:first-child{margin-top:22px}
+  /* ---------- Sections ---------- */
+  section{margin-top:30px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .sec-head h2{font-size:clamp(1.5rem,4vw,2rem)}
+  .sec-head .dot{width:16px;height:16px;border-radius:50%;flex:none;align-self:center}
+  .card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+  .summary-card{background:linear-gradient(180deg,var(--rose-soft),var(--card));font-size:1.03rem}
+  .summary-card p{margin:0}
+  /* ---------- KPI tiles ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .kpi{border-radius:20px;padding:18px 16px;text-align:center}
+  .kpi b{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:1.9rem;line-height:1}
+  .kpi span{font-weight:800;font-size:.86rem;color:var(--muted)}
+  .k1{background:var(--pink)} .k2{background:var(--peach)} .k3{background:var(--lav)}
+  .k4{background:var(--sky)} .k5{background:var(--mint)} .k6{background:var(--lemon)}
+  /* ---------- Master / detail split ---------- */
+  .split{display:grid;grid-template-columns:292px minmax(0,1fr);gap:18px;align-items:start}
+  .detail{min-width:0}
+  .detail .panel{scroll-margin-top:96px}
+  .side{display:flex;flex-direction:column;gap:14px;position:sticky;top:86px;
+    max-height:calc(100vh - 102px);max-height:calc(100dvh - 102px);
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:#e8a9c6 transparent;
+    padding:4px 6px 16px 2px;margin:-2px -6px -10px -2px}
+  .side::-webkit-scrollbar{width:6px}
+  .side::-webkit-scrollbar-thumb{background:#e8a9c6;border-radius:999px}
+  .side::-webkit-scrollbar-track{background:transparent}
+  .side-btn{flex:0 0 auto;width:100%;min-height:72px;height:auto;text-align:left;font-family:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);
+    border-radius:16px;padding:14px 15px 15px;color:var(--ink);line-height:1.4;overflow-wrap:break-word;word-break:normal;
+    transition:box-shadow .15s ease,border-color .15s ease}
+  .side-btn b{display:block;font-size:.99rem;line-height:1.35}
+  .side-btn .t{display:block;font-weight:800;font-size:.85rem;line-height:1.35;color:var(--muted);margin-top:4px}
+  .side-btn .d{display:inline-block;margin-top:9px;background:rgba(255,255,255,.8);color:#4a3542;
+    font-weight:900;font-size:.76rem;line-height:1.3;padding:4px 11px;border-radius:999px;border:1.5px solid var(--line)}
+  .side-btn.active{border-color:var(--ink);box-shadow:0 4px 14px rgba(51,38,47,.15)}
+  .side-btn.active.s-pink{background:var(--pink)} .side-btn.active.s-lav{background:var(--lav)}
+  .side-btn.active.s-peach{background:var(--peach)} .side-btn.active.s-sky{background:var(--sky)}
+  .side-btn.active.s-mint{background:var(--mint)} .side-btn.active.s-lemon{background:var(--lemon)}
+  .detail .panel{display:none}
+  .detail .panel.active{display:block}
+  .detail .role-block{margin-top:0}
+  .detail .proj{margin-top:0}
+  @media (max-width:860px){
+    .split{grid-template-columns:1fr}
+    .side{position:static;flex-direction:row;flex-wrap:wrap;align-content:flex-start;align-items:stretch;
+      max-height:52vh;max-height:52dvh;overflow-y:auto;overflow-x:hidden;
+      padding:4px 4px 10px 2px;margin:-2px -4px 0 -2px}
+    .side-btn{flex:1 1 46%;width:auto}
+    .detail .panel{scroll-margin-top:16px}
+  }
+  @media print{
+    .tabs{position:static}
+    .side{position:static;max-height:none;overflow:visible;padding:4px 0 12px}
+    .side-btn{flex:none;width:100%;min-height:0;break-inside:avoid;page-break-inside:avoid}
+    .split{grid-template-columns:260px minmax(0,1fr)}
+  }
+  @media (max-width:520px){.side-btn{flex:1 1 100%}}
+  /* ---------- Roles ---------- */
+  .role-block{margin-top:22px;border-radius:24px;padding:20px;border:2px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+  .role-head{border-radius:16px;padding:16px 18px;margin:-4px -4px 16px}
+  .rh-pink{background:var(--pink)} .rh-lav{background:var(--lav)} .rh-peach{background:var(--peach)} .rh-sky{background:var(--sky)} .rh-mint{background:var(--mint)}
+  .role-head h3{font-size:1.35rem}
+  .role-head .meta{font-weight:800;font-size:.92rem;margin-top:3px}
+  .role-head .dates{display:inline-block;margin-top:8px;background:rgba(255,255,255,.8);color:#333;
+    font-weight:900;font-size:.8rem;padding:4px 12px;border-radius:999px}
+  /* ---------- Points: What / Why / How / Outcome ---------- */
+  .point{border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;background:var(--card)}
+  .point:first-of-type{margin-top:0}
+  .orig{margin:0 0 12px;font-weight:700}
+  .orig .num{display:inline-block;min-width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;
+    background:var(--pink);color:#7a204e;font-weight:900;font-size:.85rem;margin-right:8px;vertical-align:2px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .cell{border-radius:14px;padding:12px 13px}
+  .cell span{display:block;font-weight:900;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px}
+  .cell p{margin:0;font-size:.92rem}
+  .c-what{background:var(--pink)} .c-what span{color:var(--pink-d)}
+  .c-why{background:var(--lav)} .c-why span{color:var(--lav-d)}
+  .c-how{background:var(--sky)} .c-how span{color:var(--sky-d)}
+  .c-out{background:var(--mint)} .c-out span{color:var(--mint-d)}
+  @media (max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)} .kpis{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.grid4{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)}
+    .hero{padding:26px 18px 22px} .card,.role-block{padding:16px}}
+  /* ---------- Skills ---------- */
+  .skill-row{padding:14px 0;border-bottom:2px dashed var(--line)}
+  .skill-row:last-child{border-bottom:none;padding-bottom:2px}
+  .skill-row h3{font-family:"Nunito",sans-serif;font-weight:900;font-size:1rem;margin-bottom:9px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{padding:6px 13px;border-radius:999px;font-weight:800;font-size:.85rem;background:var(--rose-soft);border:1.5px solid var(--line)}
+  .chip.p{background:var(--pink)} .chip.l{background:var(--lav)} .chip.s{background:var(--sky)}
+  .chip.m{background:var(--mint)} .chip.y{background:var(--lemon)} .chip.o{background:var(--peach)}
+  /* ---------- Projects ---------- */
+  .proj{margin-top:18px}
+  .proj-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+  .proj-head h3{font-size:1.22rem}
+  .stack{font-weight:900;font-size:.78rem;padding:5px 12px;border-radius:999px;background:var(--lemon);color:var(--lemon-d)}
+  /* ---------- Bottom rectangles ---------- */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:700px){.duo{grid-template-columns:1fr}}
+  .cert{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:2px dashed var(--line)}
+  .cert:last-child{border-bottom:none}
+  .cert .medal{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+  .cert b{display:block}
+  .cert span{color:var(--muted);font-weight:700;font-size:.9rem}
+  .edu-item{padding:12px 0;border-bottom:2px dashed var(--line)}
+  .edu-item:last-child{border-bottom:none}
+  .edu-item b{display:block;font-size:1.02rem}
+  .edu-item .deg{font-weight:800}
+  .edu-item .when{color:var(--muted);font-weight:700;font-size:.9rem}
+  .note{color:var(--muted);font-weight:700;font-size:.92rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <h1>Deekshitha Chikkala</h1>
+    <div class="role">Data Analyst / Business Intelligence</div>
+    <div class="loc">Bloomington, IN &bull; Open to Relocate within the USA</div>
+    <div class="contacts">
+      <a href="mailto:deekshitha.chikkala2905@gmail.com">deekshitha.chikkala2905@gmail.com</a>
+      <a href="tel:+18123605172">+1 (812) 360-5172</a>
+      <a href="https://github.com/Deekshitha-collb" target="_blank" rel="noopener">github.com/deekshitha-chikkala</a>
+      <a href="https://www.linkedin.com/in/deekshitha-chikkala/" target="_blank" rel="noopener">linkedin.com/in/deekshitha-chikkala</a>
+      <a href="https://public.tableau.com/app/profile/deekshitha.chikkala/vizzes" target="_blank" rel="noopener">tableau.com/deekshitha.chikkala</a>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Portfolio pages">
+    <button type="button" class="tab-btn active" data-page="summary" aria-pressed="true">Summary</button>
+    <button type="button" class="tab-btn" data-page="experience" aria-pressed="false">Experience</button>
+    <button type="button" class="tab-btn" data-page="projects" aria-pressed="false">Projects</button>
+    <button type="button" class="tab-btn" data-page="skills" aria-pressed="false">Skills</button>
+    <button type="button" class="tab-btn" data-page="education" aria-pressed="false">Education &amp; Certifications</button>
+  </nav>
+
+  <div class="page active" id="page-summary">
+
+  <!-- ================= PROFESSIONAL SUMMARY ================= -->
+  <section id="summary">
+    <div class="sec-head"><span class="dot" style="background:#ff8fab"></span><h2>Professional Summary</h2></div>
+    <div class="card summary-card">
+      <p>Data Analyst with nearly 4 years of experience delivering data-driven decision-making through scalable analytics, cloudbased data pipelines, and executive BI dashboards. Proven expertise across AI platforms, supply chain, insurance, and retail analytics, with strong hands-on skills in SQL, Python, cloud data warehouses, statistical analysis, and visualization. Demonstrated ability to improve data quality, operational efficiency, forecasting accuracy, and business KPIs through well-architected analytics solutions.</p>
+    </div>
+  </section>
+
+  <!-- ================= AT A GLANCE ================= -->
+  <section aria-label="Highlights">
+    <div class="kpis">
+      <div class="kpi k1"><b>Nearly 4</b><span>Years of Experience</span></div>
+      <div class="kpi k2"><b>40+</b><span>Power BI Dashboards &amp; Semantic Models</span></div>
+      <div class="kpi k3"><b>500+</b><span>Autonomous Robots Supported</span></div>
+      <div class="kpi k4"><b>1000+</b><span>PostgreSQL Queries Engineered &amp; Optimized</span></div>
+      <div class="kpi k5"><b>500K+</b><span>Retail Records Analyzed</span></div>
+      <div class="kpi k6"><b>40%</b><span>Reduction in Reporting Turnaround</span></div>
+    </div>
+  </section>
+
+  <!-- ================= LOOKING FOR / CONTACT ================= -->
+  <section aria-label="Looking for and contact">
+    <div class="sec-head"><span class="dot" style="background:#6fd3a7"></span><h2>Looking for Data Analyst / Business Intelligence</h2></div>
+    <div class="card" style="background:linear-gradient(120deg,var(--mint) 0%,var(--sky) 55%,var(--lav) 100%)">
+      <p style="margin:0;font-weight:800">Open to Data Analyst / Business Intelligence roles &bull; Bloomington, IN &bull; Open to Relocate within the USA</p>
+      <div class="contacts">
+        <a href="mailto:deekshitha.chikkala2905@gmail.com">deekshitha.chikkala2905@gmail.com</a>
+        <a href="tel:+18123605172">+1 (812) 360-5172</a>
+        <a href="https://github.com/Deekshitha-collb" target="_blank" rel="noopener">github.com/deekshitha-chikkala</a>
+        <a href="https://www.linkedin.com/in/deekshitha-chikkala/" target="_blank" rel="noopener">linkedin.com/in/deekshitha-chikkala</a>
+        <a href="https://public.tableau.com/app/profile/deekshitha.chikkala/vizzes" target="_blank" rel="noopener">tableau.com/deekshitha.chikkala</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="page" id="page-experience">
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="sec-head"><span class="dot" style="background:#b39df5"></span><h2>Experience</h2></div>
+    <p class="note">Every point below is shown the portfolio way — <strong>What</strong> was built or done, <strong>Why</strong> the business needed it, <strong>How</strong> it was done, and the <strong>Business Outcome (XYZ)</strong> — with the full original point kept on every card.</p>
+    <div class="split">
+      <div class="side" aria-label="Choose an experience">
+          <button type="button" class="side-btn s-pink active" aria-pressed="true"><b>Kellermeyer Bergensons Services (KBS)</b><span class="t">Robotics Data Analyst</span><span class="d">Feb 2026 – Present</span></button>
+          <button type="button" class="side-btn s-lav" aria-pressed="false"><b>Indiana University Bloomington</b><span class="t">Data Analyst</span><span class="d">Jun 2025 – Feb 2026</span></button>
+          <button type="button" class="side-btn s-peach" aria-pressed="false"><b>Bloom Insurance Agency</b><span class="t">Data Analyst Intern</span><span class="d">May 2024 – Nov 2024</span></button>
+          <button type="button" class="side-btn s-mint" aria-pressed="false"><b>Indiana University School of Education — FADS</b><span class="t">Data Analyst (Research Assistant) – Faculty Assistance in Data Science (FADS) &bull; Internship</span><span class="d">May 2024 – Aug 2024 &bull; 4 mos</span></button>
+          <button type="button" class="side-btn s-sky" aria-pressed="false"><b>Synergy Global IT Solutions</b><span class="t">Data Analyst</span><span class="d">Jan 2022 – Jul 2023</span></button>
+      </div>
+      <div class="detail">
+
+    <!-- ===== KBS ===== -->
+    <article class="role-block panel exp-panel active">
+      <div class="role-head rh-pink">
+        <h3>Robotics Data Analyst</h3>
+        <div class="meta">Kellermeyer Bergensons Services (KBS) &bull; Remote (Oceanside, CA, USA)</div>
+        <span class="dates">Feb 2026 – Present</span>
+      </div>
+
+      <div class="point"><p class="orig"><span class="num">1</span>Architected 40+ Power BI dashboards and semantic models supporting 500+ autonomous robots across Fortune 500 accounts, consolidating operational KPIs for 100+ zone managers and reducing reporting turnaround by 40%.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>40+ Power BI dashboards and semantic models.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Fortune 500 accounts needed operational KPIs consolidated for 100+ zone managers.</p></div>
+          <div class="cell c-how"><span>How</span><p>Architected in Power BI, supporting 500+ autonomous robots.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Reporting turnaround reduced by 40%.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">2</span>Engineered and optimized 1000+ PostgreSQL queries across multi-schema warehouse datasets, integrating robot telemetry, TSS work orders, Freshservice tickets, and labor records into reusable reporting datasets.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Reusable reporting datasets built from multi-schema warehouse data.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Robot telemetry, TSS work orders, Freshservice tickets, and labor records needed to be integrated.</p></div>
+          <div class="cell c-how"><span>How</span><p>Engineered and optimized 1000+ PostgreSQL queries.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Four separate sources integrated into reusable reporting datasets.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">3</span>Developed AI-assisted BI development workflows leveraging Claude, Python, JSON, HTML, and Power Automate to accelerate dashboard prototyping, generate visualization artifacts, streamline reporting development, troubleshoot data transformations, and automate technical workflows.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>AI-assisted BI development workflows.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Dashboard prototyping, reporting development, and troubleshooting needed to be faster and more streamlined.</p></div>
+          <div class="cell c-how"><span>How</span><p>Leveraging Claude, Python, JSON, HTML, and Power Automate.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Dashboard prototyping accelerated, visualization artifacts generated, reporting development streamlined, data transformations troubleshot, and technical workflows automated.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">4</span>Designed advanced Power BI semantic models, relational mappings, and DAX measures to evaluate expected versus actual robot performance, utilization variance, operational downtime, and fleet efficiency.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Advanced Power BI semantic models, relational mappings, and DAX measures.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Expected versus actual robot performance, utilization variance, operational downtime, and fleet efficiency needed to be evaluated.</p></div>
+          <div class="cell c-how"><span>How</span><p>Semantic modeling, relational mappings, and DAX measures in Power BI.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Performance, variance, downtime, and fleet efficiency could be evaluated.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">5</span>Implemented cross-system robot-to-location mapping logic using multi-schema SQL transformations across SiteIQ, NetSuite, LMS, and PostgreSQL, improving data consistency and reporting accuracy.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Cross-system robot-to-location mapping logic.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Data consistency and reporting accuracy needed to improve.</p></div>
+          <div class="cell c-how"><span>How</span><p>Multi-schema SQL transformations across SiteIQ, NetSuite, LMS, and PostgreSQL.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Data consistency and reporting accuracy improved.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">6</span>Architected a cloud-based Robot Inactivity and Operational Intelligence platform, correlating last successful robot execution timestamps with service tickets, alerts, labor events, escalations, and work orders to identify prolonged inactivity and operational incidents since the last robot run.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>A cloud-based Robot Inactivity and Operational Intelligence platform.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Prolonged inactivity and operational incidents since the last robot run needed to be identified.</p></div>
+          <div class="cell c-how"><span>How</span><p>Correlating last successful robot execution timestamps with service tickets, alerts, labor events, escalations, and work orders.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Prolonged inactivity and operational incidents since the last robot run identified.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">7</span>Designed and implemented historical robot assignment and deployment lifecycle data models, preserving previous robot-to-location relationships, go-live dates, and deactivation records despite asset master-record overwrites through assignment history tracking and conditional SQL transformations.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Historical robot assignment and deployment lifecycle data models.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Asset master-record overwrites were losing previous robot-to-location relationships, go-live dates, and deactivation records.</p></div>
+          <div class="cell c-how"><span>How</span><p>Assignment history tracking and conditional SQL transformations.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Previous robot-to-location relationships, go-live dates, and deactivation records preserved.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">8</span>Developed an Expected vs. Performed Robotics Performance Analytics framework using historical execution patterns, rolling monthly baselines, and recent operational activity to benchmark expected task volumes against actual robot performance and identify recurring task-level execution gaps across enterprise accounts.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>An Expected vs. Performed Robotics Performance Analytics framework.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Expected task volumes needed benchmarking against actual robot performance, and recurring task-level execution gaps needed identifying.</p></div>
+          <div class="cell c-how"><span>How</span><p>Historical execution patterns, rolling monthly baselines, and recent operational activity.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Recurring task-level execution gaps identified across enterprise accounts.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">9</span>Engineered interactive geospatial fleet-monitoring dashboards integrating robot-location data, cleaning activity, deployment information, and operational KPIs to visualize cleaning coverage, robot utilization, and location-level performance across distributed customer sites.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Interactive geospatial fleet-monitoring dashboards.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Cleaning coverage, robot utilization, and location-level performance across distributed customer sites needed to be visualized.</p></div>
+          <div class="cell c-how"><span>How</span><p>Integrating robot-location data, cleaning activity, deployment information, and operational KPIs.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Cleaning coverage, robot utilization, and location-level performance visualized across distributed customer sites.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">10</span>Built cloud-based data automation workflows and application integrations using Power Apps, Power Automate, SQL, and Power BI, streamlining background data processing, operational reporting, historical record management, and recurring workflows across connected business applications.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Cloud-based data automation workflows and application integrations.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Background data processing, operational reporting, historical record management, and recurring workflows across connected business applications needed streamlining.</p></div>
+          <div class="cell c-how"><span>How</span><p>Power Apps, Power Automate, SQL, and Power BI.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Background data processing, operational reporting, historical record management, and recurring workflows streamlined.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">11</span>Developed advanced Operational Event Intelligence dashboards integrating event logs, robot activity, service incidents, and operational records to monitor event trends, identify recurring exceptions, and support data-driven operational investigations.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Advanced Operational Event Intelligence dashboards.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Event trends needed monitoring, recurring exceptions needed identifying, and operational investigations needed data-driven support.</p></div>
+          <div class="cell c-how"><span>How</span><p>Integrating event logs, robot activity, service incidents, and operational records.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Event trends monitored, recurring exceptions identified, and data-driven operational investigations supported.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">12</span>Designed comprehensive robot performance analytics dashboards using SQL, Power BI, and advanced DAX to evaluate fleet utilization, task execution patterns, operational efficiency, and performance variations across customer locations.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Comprehensive robot performance analytics dashboards.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Fleet utilization, task execution patterns, operational efficiency, and performance variations across customer locations needed evaluating.</p></div>
+          <div class="cell c-how"><span>How</span><p>SQL, Power BI, and advanced DAX.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Fleet utilization, task execution patterns, operational efficiency, and performance variations evaluated.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">13</span>Architected interactive Project Management and Deployment Tracking dashboards consolidating project milestones, deployment progress, go-live status, operational dependencies, and implementation KPIs to provide centralized visibility into project execution and rollout performance.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Interactive Project Management and Deployment Tracking dashboards.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Project execution and rollout performance needed centralized visibility.</p></div>
+          <div class="cell c-how"><span>How</span><p>Consolidating project milestones, deployment progress, go-live status, operational dependencies, and implementation KPIs.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Centralized visibility into project execution and rollout performance provided.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">14</span>Built integrated cross-functional operational reporting solutions connecting project management, deployment, robot performance, service management, and operational event datasets to provide unified business intelligence across enterprise customer accounts.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Integrated cross-functional operational reporting solutions.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Enterprise customer accounts needed unified business intelligence.</p></div>
+          <div class="cell c-how"><span>How</span><p>Connecting project management, deployment, robot performance, service management, and operational event datasets.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Unified business intelligence provided across enterprise customer accounts.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">15</span>Conducted SQL-driven root cause analysis across 400+ robots, correlating telemetry, navigation failures, operator stops, offline hours, and service escalations to identify utilization bottlenecks.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>SQL-driven root cause analysis across 400+ robots.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Utilization bottlenecks needed to be identified.</p></div>
+          <div class="cell c-how"><span>How</span><p>Correlating telemetry, navigation failures, operator stops, offline hours, and service escalations.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Utilization bottlenecks identified.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">16</span>Developed automated deployment compliance tracking and risk monitoring for a 350+ store rollout, contributing to a 25% reduction in deployment delays.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Automated deployment compliance tracking and risk monitoring for a 350+ store rollout.</p></div>
+          <div class="cell c-why"><span>Why</span><p>The 350+ store rollout needed compliance tracking and risk monitoring.</p></div>
+          <div class="cell c-how"><span>How</span><p>Automated deployment compliance tracking and risk monitoring.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Contributed to a 25% reduction in deployment delays.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">17</span>Standardized fleet-performance metrics and reporting logic across client accounts, enabling consistent operational scorecards, performance benchmarking, and KPI-driven reviews with senior leadership.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Standardized fleet-performance metrics and reporting logic across client accounts.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Consistent operational scorecards, performance benchmarking, and KPI-driven reviews with senior leadership were needed.</p></div>
+          <div class="cell c-how"><span>How</span><p>Standardizing fleet-performance metrics and reporting logic.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Consistent operational scorecards, performance benchmarking, and KPI-driven reviews with senior leadership enabled.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">18</span>Developed reusable SQL-based data extraction and transformation frameworks to consolidate operational information from multiple enterprise systems into centralized analytics-ready datasets.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Reusable SQL-based data extraction and transformation frameworks.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Operational information from multiple enterprise systems needed consolidating into centralized analytics-ready datasets.</p></div>
+          <div class="cell c-how"><span>How</span><p>Reusable SQL-based extraction and transformation frameworks.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Operational information consolidated into centralized analytics-ready datasets.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">19</span>Designed advanced robot utilization and downtime monitoring solutions to identify inactive robots, evaluate operational availability, and correlate execution gaps with service and maintenance activities.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Advanced robot utilization and downtime monitoring solutions.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Inactive robots needed identifying, operational availability needed evaluating, and execution gaps needed correlating with service and maintenance activities.</p></div>
+          <div class="cell c-how"><span>How</span><p>Utilization and downtime monitoring solutions.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Inactive robots identified, operational availability evaluated, and execution gaps correlated with service and maintenance activities.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">20</span>Implemented historical data reconciliation and conditional date-selection logic to maintain accurate deployment timelines by prioritizing current asset go-live information and retrieving historical assignment dates when current records were unavailable.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Historical data reconciliation and conditional date-selection logic.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Accurate deployment timelines needed to be maintained when current records were unavailable.</p></div>
+          <div class="cell c-how"><span>How</span><p>Prioritizing current asset go-live information and retrieving historical assignment dates when current records were unavailable.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Accurate deployment timelines maintained.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">21</span>Created location-level operational performance scorecards combining robot execution history, cleaning activity, task completion metrics, and deployment information to support customer-specific performance evaluations.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Location-level operational performance scorecards.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Customer-specific performance evaluations needed support.</p></div>
+          <div class="cell c-how"><span>How</span><p>Combining robot execution history, cleaning activity, task completion metrics, and deployment information.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Customer-specific performance evaluations supported.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">22</span>Integrated robot telemetry, service management, asset management, and project tracking datasets to establish consistent relationships between deployed robots, customer locations, operational incidents, and historical performance.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Integrated robot telemetry, service management, asset management, and project tracking datasets.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Consistent relationships between deployed robots, customer locations, operational incidents, and historical performance were needed.</p></div>
+          <div class="cell c-how"><span>How</span><p>Integrating the four dataset areas into one connected view.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Consistent relationships established between deployed robots, customer locations, operational incidents, and historical performance.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">23</span>Built interactive business intelligence solutions for enterprise customer accounts, enabling comparative analysis of robot execution trends, operational exceptions, task completion, and service performance across multiple locations.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Interactive business intelligence solutions for enterprise customer accounts.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Comparative analysis across multiple locations was needed.</p></div>
+          <div class="cell c-how"><span>How</span><p>Interactive BI covering robot execution trends, operational exceptions, task completion, and service performance.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Comparative analysis of execution trends, exceptions, task completion, and service performance enabled across multiple locations.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">24</span>Worked with robotics data integration workflows involving Pudu and Gaussiam robots, SiteIQ, AWS systems, and PostgreSQL, supporting the flow of robot operational data from source systems into enterprise reporting databases.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Robotics data integration workflows.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Robot operational data needed to flow from source systems into enterprise reporting databases.</p></div>
+          <div class="cell c-how"><span>How</span><p>Worked with Pudu and Gaussiam robots, SiteIQ, AWS systems, and PostgreSQL.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Flow of robot operational data from source systems into enterprise reporting databases supported.</p></div>
+        </div></div>
+    </article>
+
+    <!-- ===== IU ===== -->
+    <article class="role-block panel exp-panel">
+      <div class="role-head rh-lav">
+        <h3>Data Analyst</h3>
+        <div class="meta">Indiana University Bloomington &bull; Bloomington, IN, USA</div>
+        <span class="dates">Jun 2025 – Feb 2026</span>
+      </div>
+
+      <div class="point"><p class="orig"><span class="num">1</span>Reproduced a historical economic sentiment modeling framework using SQL, BigQuery, and HPC infrastructure (BigRed 200/Quartz) to process large-scale U.S. financial news datasets.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>A historical economic sentiment modeling framework, reproduced.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Large-scale U.S. financial news datasets needed processing.</p></div>
+          <div class="cell c-how"><span>How</span><p>SQL, BigQuery, and HPC infrastructure (BigRed 200/Quartz).</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Large-scale U.S. financial news datasets processed through the reproduced framework.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">2</span>Engineered Python-based NLP preprocessing pipelines using Pandas to clean, normalize, and structure unstructured financial text sourced from FactSet and LSEG.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Python-based NLP preprocessing pipelines.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Unstructured financial text needed to be cleaned, normalized, and structured.</p></div>
+          <div class="cell c-how"><span>How</span><p>Python and Pandas, on text sourced from FactSet and LSEG.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Unstructured financial text cleaned, normalized, and structured.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">3</span>Developed and fine-tuned Word2Vec sentiment models, analyzing relationships between news-based economic sentiment and 20 years of Nifty 50 market performance.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Word2Vec sentiment models, developed and fine-tuned.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Relationships between news-based economic sentiment and market performance needed analyzing.</p></div>
+          <div class="cell c-how"><span>How</span><p>Word2Vec modeling against 20 years of Nifty 50 market performance.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Relationships between news-based economic sentiment and 20 years of Nifty 50 market performance analyzed.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">4</span>Benchmarked BERT, RoBERTa, and DistilBERT against Word2Vec-based approaches using AWS compute resources, evaluating sentiment prediction performance and documenting reproducible research findings.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>A benchmark of BERT, RoBERTa, and DistilBERT against Word2Vec-based approaches.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Sentiment prediction performance needed evaluating and research findings needed documenting reproducibly.</p></div>
+          <div class="cell c-how"><span>How</span><p>AWS compute resources.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Sentiment prediction performance evaluated and reproducible research findings documented.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">5</span>Designed Tableau visualizations and comparative analytical workflows to interpret sentiment trends, evaluate model outputs, and communicate financial research insights.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Tableau visualizations and comparative analytical workflows.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Sentiment trends needed interpreting, model outputs needed evaluating, and financial research insights needed communicating.</p></div>
+          <div class="cell c-how"><span>How</span><p>Tableau visualizations with comparative analytical workflows.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Sentiment trends interpreted, model outputs evaluated, and financial research insights communicated.</p></div>
+        </div></div>
+    </article>
+
+    <!-- ===== Bloom ===== -->
+    <article class="role-block panel exp-panel">
+      <div class="role-head rh-peach">
+        <h3>Data Analyst Intern</h3>
+        <div class="meta">Bloom Insurance Agency &bull; Bloomington, IN, USA</div>
+        <span class="dates">May 2024 – Nov 2024</span>
+      </div>
+
+      <div class="point"><p class="orig"><span class="num">1</span>Automated SSIS ETL workflows and SQL Server Agent jobs supporting multi-terabyte insurance datasets, improving pipeline reliability by 20%.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Automated SSIS ETL workflows and SQL Server Agent jobs.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Multi-terabyte insurance datasets needed reliable pipeline support.</p></div>
+          <div class="cell c-how"><span>How</span><p>Automation of SSIS ETL workflows and SQL Server Agent jobs.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Pipeline reliability improved by 20%.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">2</span>Developed 20+ Power BI and SSRS reporting solutions integrating policy, claims, and customer service datasets, reducing customer inquiry resolution time by 15%.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>20+ Power BI and SSRS reporting solutions.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Policy, claims, and customer service datasets needed integrating for reporting.</p></div>
+          <div class="cell c-how"><span>How</span><p>Power BI and SSRS solutions integrating the three datasets.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Customer inquiry resolution time reduced by 15%.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">3</span>Refactored and optimized 300+ T-SQL queries, stored procedures, CTEs, indexes, and database views, improving reporting query performance by 30%.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>300+ T-SQL queries, stored procedures, CTEs, indexes, and database views, refactored and optimized.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Reporting query performance needed to improve.</p></div>
+          <div class="cell c-how"><span>How</span><p>Refactoring and optimizing the queries, procedures, CTEs, indexes, and views.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Reporting query performance improved by 30%.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">4</span>Designed reusable SQL extraction logic, reporting datasets, and DAX measures to support client-specific insurance analytics and consistent business reporting.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Reusable SQL extraction logic, reporting datasets, and DAX measures.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Client-specific insurance analytics and consistent business reporting needed support.</p></div>
+          <div class="cell c-how"><span>How</span><p>Reusable SQL extraction logic, reporting datasets, and DAX measures.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Client-specific insurance analytics and consistent business reporting supported.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">5</span>Implemented ETL data validation, unit testing, and Git-based version control within Agile development workflows to improve reporting reliability and production readiness.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>ETL data validation, unit testing, and Git-based version control.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Reporting reliability and production readiness needed to improve.</p></div>
+          <div class="cell c-how"><span>How</span><p>Validation, unit testing, and Git version control within Agile development workflows.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Reporting reliability and production readiness improved.</p></div>
+        </div></div>
+    </article>
+
+    <!-- ===== FADS ===== -->
+    <article class="role-block panel exp-panel">
+      <div class="role-head rh-mint">
+        <h3>Data Analyst (Research Assistant) – Faculty Assistance in Data Science (FADS)</h3>
+        <div class="meta">Indiana University School of Education &bull; Internship &bull; Bloomington, Indiana, United States &bull; Remote</div>
+        <span class="dates">May 2024 – Aug 2024 &bull; 4 mos</span>
+      </div>
+
+      <div class="point"><p class="orig"><span class="num">1</span>Applied unsupervised machine learning techniques, including K-Means clustering, to identify user behavior and engagement patterns.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Unsupervised machine learning techniques, including K-Means clustering, applied to user data.</p></div>
+          <div class="cell c-why"><span>Why</span><p>User behavior and engagement patterns needed to be identified.</p></div>
+          <div class="cell c-how"><span>How</span><p>Unsupervised machine learning, including K-Means clustering.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>User behavior and engagement patterns identified.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">2</span>Developed Python-based analytical workflows using Pandas, NumPy, and Scikit-learn in Jupyter Notebook for network data analysis.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Python-based analytical workflows for network data analysis.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Network data needed structured analysis.</p></div>
+          <div class="cell c-how"><span>How</span><p>Python with Pandas, NumPy, and Scikit-learn in Jupyter Notebook.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Analytical workflows developed for network data analysis.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">3</span>Built interactive and statistical visualizations using Matplotlib and Seaborn to analyze user interactions and activity trends.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Interactive and statistical visualizations.</p></div>
+          <div class="cell c-why"><span>Why</span><p>User interactions and activity trends needed to be analyzed.</p></div>
+          <div class="cell c-how"><span>How</span><p>Matplotlib and Seaborn visualizations.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>User interactions and activity trends analyzed.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">4</span>Analyzed node-level interactions, contributor networks, and temporal engagement patterns to uncover collaboration insights.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Analysis of node-level interactions, contributor networks, and temporal engagement patterns.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Collaboration insights needed to be uncovered.</p></div>
+          <div class="cell c-how"><span>How</span><p>Analyzing node-level interactions, contributor networks, and temporal engagement patterns.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Collaboration insights uncovered.</p></div>
+        </div></div>
+    </article>
+
+    <!-- ===== Synergy ===== -->
+    <article class="role-block panel exp-panel">
+      <div class="role-head rh-sky">
+        <h3>Data Analyst</h3>
+        <div class="meta">Synergy Global IT Solutions &bull; Hyderabad, India</div>
+        <span class="dates">Jan 2022 – Jul 2023</span>
+      </div>
+
+      <div class="point"><p class="orig"><span class="num">1</span>Analyzed 500K+ retail records using Oracle SQL, Salesforce CRM, and Google Analytics, identifying conversion trends and campaign optimization opportunities that increased marketing ROI by 10%.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Analysis of 500K+ retail records.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Conversion trends and campaign optimization opportunities needed identifying.</p></div>
+          <div class="cell c-how"><span>How</span><p>Oracle SQL, Salesforce CRM, and Google Analytics.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Marketing ROI increased by 10%.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">2</span>Developed SQL-based ETL workflows and OBIEE/Kibana data extracts feeding Tableau dashboards, enabling integrated retail performance and campaign analytics.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>SQL-based ETL workflows and OBIEE/Kibana data extracts feeding Tableau dashboards.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Integrated retail performance and campaign analytics were needed.</p></div>
+          <div class="cell c-how"><span>How</span><p>SQL-based ETL with OBIEE/Kibana extracts into Tableau.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Integrated retail performance and campaign analytics enabled.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">3</span>Automated recurring reporting across 20+ promotional campaigns using Power Query, Excel VBA, PivotTables, and Power Automate, reducing reporting cycle time by 20%.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Automated recurring reporting across 20+ promotional campaigns.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Reporting cycle time needed to come down.</p></div>
+          <div class="cell c-how"><span>How</span><p>Power Query, Excel VBA, PivotTables, and Power Automate.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Reporting cycle time reduced by 20%.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">4</span>Implemented BigQuery data validation rules and A/B pricing analysis to identify transaction inconsistencies and pricing anomalies, preventing an estimated $50K annually in revenue leakage.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>BigQuery data validation rules and A/B pricing analysis.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Transaction inconsistencies and pricing anomalies needed identifying.</p></div>
+          <div class="cell c-how"><span>How</span><p>BigQuery validation rules and A/B pricing analysis.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>An estimated $50K annually in revenue leakage prevented.</p></div>
+        </div></div>
+
+      <div class="point"><p class="orig"><span class="num">5</span>Developed Python and Alteryx automation workflows for data preparation, time-in-motion analysis, and operational reporting, improving process efficiency by 28%.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Python and Alteryx automation workflows.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Data preparation, time-in-motion analysis, and operational reporting needed automation.</p></div>
+          <div class="cell c-how"><span>How</span><p>Python and Alteryx automation workflows.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Process efficiency improved by 28%.</p></div>
+        </div></div>
+    </article>
+        </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="page" id="page-projects">
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="sec-head"><span class="dot" style="background:#7ec8f7"></span><h2>Projects</h2></div>
+    <div class="split">
+      <div class="side" aria-label="Choose a project">
+          <button type="button" class="side-btn s-pink active" aria-pressed="true"><b>Real-Time Stock Market Streaming Pipeline</b><span class="d">AWS, Kafka, Python, SQL</span></button>
+          <button type="button" class="side-btn s-lav" aria-pressed="false"><b>Azure Customer Churn Prediction Platform</b><span class="d">Azure, Databricks, Spark, Tableau</span></button>
+          <button type="button" class="side-btn s-peach" aria-pressed="false"><b>Serverless E-Commerce Analytics Platform</b><span class="d">AWS Lambda, DynamoDB, Redshift, QuickSight</span></button>
+          <button type="button" class="side-btn s-sky" aria-pressed="false"><b>Enterprise ELT Orchestration and Data Mart</b><span class="d">Snowflake, dbt, Airflow, Power BI</span></button>
+          <button type="button" class="side-btn s-mint" aria-pressed="false"><b>Online Payment Fraud Detection System</b><span class="d">Python, Scikit-learn, Ensemble ML</span></button>
+          <button type="button" class="side-btn s-lemon" aria-pressed="false"><b>SentimentSavvy: AI-Powered Sentiment Analysis</b><span class="d">Python, NLP, Flask, Scikit-learn</span></button>
+          <button type="button" class="side-btn s-pink" aria-pressed="false"><b>Unsupervised Machine Learning and Cluster Analysis</b><span class="d">Python, Scikit-learn, Jupyter</span></button>
+          <button type="button" class="side-btn s-lav" aria-pressed="false"><b>Unicorn Startup Intelligence and Web Scraping</b><span class="d">Python, BeautifulSoup, Pandas</span></button>
+      </div>
+      <div class="detail">
+
+    <article class="card proj panel proj-panel active">
+      <div class="proj-head"><h3>Real-Time Stock Market Streaming Pipeline</h3><span class="stack">AWS, Kafka, Python, SQL</span></div>
+      <div class="point"><p class="orig"><span class="num">1</span>Architected an event-driven streaming pipeline using Apache Kafka, Python, and AWS EC2 to ingest, process, and persist stock market events in Amazon S3 for downstream analytics.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>An event-driven streaming pipeline for stock market events.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Stock market events needed ingesting, processing, and persisting for downstream analytics.</p></div>
+          <div class="cell c-how"><span>How</span><p>Apache Kafka, Python, and AWS EC2, persisting events in Amazon S3.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Stock market events persisted in Amazon S3 for downstream analytics.</p></div>
+        </div></div>
+      <div class="point"><p class="orig"><span class="num">2</span>Integrated AWS Glue Data Catalog and Amazon Athena for schema discovery and serverless SQL analytics, reducing reported data lag by 60% and enabling near-real-time market analysis.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>AWS Glue Data Catalog and Amazon Athena integration.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Schema discovery and serverless SQL analytics were needed for near-real-time market analysis.</p></div>
+          <div class="cell c-how"><span>How</span><p>AWS Glue Data Catalog with Amazon Athena.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Reported data lag reduced by 60% and near-real-time market analysis enabled.</p></div>
+        </div></div>
+    </article>
+
+    <article class="card proj panel proj-panel">
+      <div class="proj-head"><h3>Azure Customer Churn Prediction Platform</h3><span class="stack">Azure, Databricks, Spark, Tableau</span></div>
+      <div class="point"><p class="orig"><span class="num">1</span>Engineered an end-to-end cloud ETL architecture using Azure Data Factory, Blob Storage, Databricks, and PySpark to ingest, cleanse, and transform IBM Telco customer data.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>An end-to-end cloud ETL architecture.</p></div>
+          <div class="cell c-why"><span>Why</span><p>IBM Telco customer data needed ingesting, cleansing, and transforming.</p></div>
+          <div class="cell c-how"><span>How</span><p>Azure Data Factory, Blob Storage, Databricks, and PySpark.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>IBM Telco customer data ingested, cleansed, and transformed.</p></div>
+        </div></div>
+      <div class="point"><p class="orig"><span class="num">2</span>Developed Logistic Regression and Decision Tree churn models, integrating Azure Synapse Analytics and Tableau to deliver customer segmentation and retention-risk insights.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Logistic Regression and Decision Tree churn models.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Customer segmentation and retention-risk insights were needed.</p></div>
+          <div class="cell c-how"><span>How</span><p>Churn models integrated with Azure Synapse Analytics and Tableau.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Customer segmentation and retention-risk insights delivered.</p></div>
+        </div></div>
+    </article>
+
+    <article class="card proj panel proj-panel">
+      <div class="proj-head"><h3>Serverless E-Commerce Analytics Platform</h3><span class="stack">AWS Lambda, DynamoDB, Redshift, QuickSight</span></div>
+      <div class="point"><p class="orig"><span class="num">1</span>Designed an event-driven AWS data architecture using Lambda, DynamoDB, S3, and Glue to ingest simulated sales transactions and execute automated ETL transformations.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>An event-driven AWS data architecture.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Simulated sales transactions needed ingesting and automated ETL transformations needed executing.</p></div>
+          <div class="cell c-how"><span>How</span><p>Lambda, DynamoDB, S3, and Glue.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Simulated sales transactions ingested and automated ETL transformations executed.</p></div>
+        </div></div>
+      <div class="point"><p class="orig"><span class="num">2</span>Modeled fact and dimension tables in Amazon Redshift and developed QuickSight dashboards for revenue trends, regional sales performance, and product-level analytics.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Fact and dimension tables in Amazon Redshift and QuickSight dashboards.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Revenue trends, regional sales performance, and product-level analytics needed visibility.</p></div>
+          <div class="cell c-how"><span>How</span><p>Redshift data modeling with QuickSight dashboards.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Dashboards delivered for revenue trends, regional sales performance, and product-level analytics.</p></div>
+        </div></div>
+    </article>
+
+    <article class="card proj panel proj-panel">
+      <div class="proj-head"><h3>Enterprise ELT Orchestration and Data Mart</h3><span class="stack">Snowflake, dbt, Airflow, Power BI</span></div>
+      <div class="point"><p class="orig"><span class="num">1</span>Architected a Snowflake-based ELT framework using dbt incremental models, dimensional modeling, and SCD Type 2 to transform TPC-H datasets into analytics-ready marts.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>A Snowflake-based ELT framework.</p></div>
+          <div class="cell c-why"><span>Why</span><p>TPC-H datasets needed transforming into analytics-ready marts.</p></div>
+          <div class="cell c-how"><span>How</span><p>dbt incremental models, dimensional modeling, and SCD Type 2.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>TPC-H datasets transformed into analytics-ready marts.</p></div>
+        </div></div>
+      <div class="point"><p class="orig"><span class="num">2</span>Orchestrated Apache Airflow DAGs on Astro with task dependencies, retries, and dbt data quality tests, delivering governed datasets for Power BI reporting.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Apache Airflow DAGs orchestrated on Astro.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Governed datasets were needed for Power BI reporting.</p></div>
+          <div class="cell c-how"><span>How</span><p>Task dependencies, retries, and dbt data quality tests.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Governed datasets delivered for Power BI reporting.</p></div>
+        </div></div>
+    </article>
+
+    <article class="card proj panel proj-panel">
+      <div class="proj-head"><h3>Online Payment Fraud Detection System</h3><span class="stack">Python, Scikit-learn, Ensemble ML</span></div>
+      <div class="point"><p class="orig"><span class="num">1</span>Developed a transaction fraud classification pipeline using Decision Trees, AdaBoost, and Gradient Boosting to identify suspicious payment patterns from transaction attributes.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>A transaction fraud classification pipeline.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Suspicious payment patterns needed identifying from transaction attributes.</p></div>
+          <div class="cell c-how"><span>How</span><p>Decision Trees, AdaBoost, and Gradient Boosting.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Suspicious payment patterns identified from transaction attributes.</p></div>
+        </div></div>
+      <div class="point"><p class="orig"><span class="num">2</span>Performed exploratory data analysis and model comparison, incorporating transaction-level feature analysis and an interactive prediction workflow for fraud-risk classification.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Exploratory data analysis, model comparison, and an interactive prediction workflow.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Fraud-risk classification needed transaction-level feature analysis and model comparison.</p></div>
+          <div class="cell c-how"><span>How</span><p>Exploratory data analysis and model comparison with transaction-level feature analysis.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>An interactive prediction workflow for fraud-risk classification delivered.</p></div>
+        </div></div>
+    </article>
+
+    <article class="card proj panel proj-panel">
+      <div class="proj-head"><h3>SentimentSavvy: AI-Powered Sentiment Analysis</h3><span class="stack">Python, NLP, Flask, Scikit-learn</span></div>
+      <div class="point"><p class="orig"><span class="num">1</span>Engineered an end-to-end NLP classification workflow using Python, NLTK, spaCy, TF-IDF, and Scikit-learn to classify customer feedback into positive, negative, and neutral sentiments.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>An end-to-end NLP classification workflow.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Customer feedback needed classifying into positive, negative, and neutral sentiments.</p></div>
+          <div class="cell c-how"><span>How</span><p>Python, NLTK, spaCy, TF-IDF, and Scikit-learn.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Customer feedback classified into positive, negative, and neutral sentiments.</p></div>
+        </div></div>
+      <div class="point"><p class="orig"><span class="num">2</span>Deployed a Flask-based ML web application on Render, integrating serialized models, real-time inference, and confidence-score visualization through HTML/CSS.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>A Flask-based ML web application, deployed on Render.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Real-time inference and confidence-score visualization were needed.</p></div>
+          <div class="cell c-how"><span>How</span><p>Flask with serialized models, real-time inference, and HTML/CSS confidence-score visualization.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>ML web application deployed on Render with real-time inference and confidence-score visualization.</p></div>
+        </div></div>
+    </article>
+
+    <article class="card proj panel proj-panel">
+      <div class="proj-head"><h3>Unsupervised Machine Learning and Cluster Analysis</h3><span class="stack">Python, Scikit-learn, Jupyter</span></div>
+      <div class="point"><p class="orig"><span class="num">1</span>Implemented K-Means clustering on the Iris dataset using Scikit-learn, applying the Elbow Method and WCSS to identify the optimal cluster count.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>K-Means clustering on the Iris dataset.</p></div>
+          <div class="cell c-why"><span>Why</span><p>The optimal cluster count needed identifying.</p></div>
+          <div class="cell c-how"><span>How</span><p>Scikit-learn, applying the Elbow Method and WCSS.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Optimal cluster count identified.</p></div>
+        </div></div>
+      <div class="point"><p class="orig"><span class="num">2</span>Developed Python-based exploratory analysis and Matplotlib visualizations to evaluate cluster distributions and compare unsupervised groupings with known species labels.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Python-based exploratory analysis and Matplotlib visualizations.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Cluster distributions needed evaluating and unsupervised groupings needed comparing with known species labels.</p></div>
+          <div class="cell c-how"><span>How</span><p>Python exploratory analysis with Matplotlib visualizations.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Cluster distributions evaluated and unsupervised groupings compared with known species labels.</p></div>
+        </div></div>
+    </article>
+
+    <article class="card proj panel proj-panel">
+      <div class="proj-head"><h3>Unicorn Startup Intelligence and Web Scraping</h3><span class="stack">Python, BeautifulSoup, Pandas</span></div>
+      <div class="point"><p class="orig"><span class="num">1</span>Developed a Python web scraping and data extraction workflow using BeautifulSoup and Requests to collect and structure unicorn startup valuation, industry, geography, and founder data.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>A Python web scraping and data extraction workflow.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Unicorn startup valuation, industry, geography, and founder data needed collecting and structuring.</p></div>
+          <div class="cell c-how"><span>How</span><p>BeautifulSoup and Requests in Python.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Unicorn startup valuation, industry, geography, and founder data collected and structured.</p></div>
+        </div></div>
+      <div class="point"><p class="orig"><span class="num">2</span>Performed exploratory data analysis using Pandas, Matplotlib, and Seaborn to investigate valuation distributions, industry concentration, and global startup trends.</p>
+        <div class="grid4">
+          <div class="cell c-what"><span>What</span><p>Exploratory data analysis of the unicorn startup data.</p></div>
+          <div class="cell c-why"><span>Why</span><p>Valuation distributions, industry concentration, and global startup trends needed investigating.</p></div>
+          <div class="cell c-how"><span>How</span><p>Pandas, Matplotlib, and Seaborn.</p></div>
+          <div class="cell c-out"><span>Business Outcome</span><p>Valuation distributions, industry concentration, and global startup trends investigated.</p></div>
+        </div></div>
+    </article>
+        </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="page" id="page-skills">
+
+  <!-- ================= TECHNICAL SKILLS ================= -->
+  <section id="skills">
+    <div class="sec-head"><span class="dot" style="background:#6fd3a7"></span><h2>Technical Skills</h2></div>
+    <div class="card">
+      <div class="skill-row">
+        <h3>Languages &amp; Libraries</h3>
+        <div class="chips">
+          <span class="chip p">Python</span><span class="chip p">NumPy</span><span class="chip p">Pandas</span><span class="chip p">Matplotlib</span><span class="chip p">Scikit-learn</span><span class="chip p">Seaborn</span><span class="chip p">SciPy</span><span class="chip p">Flask</span><span class="chip p">BeautifulSoup</span><span class="chip p">Requests</span><span class="chip p">SQLAlchemy</span><span class="chip l">SQL</span><span class="chip s">R</span><span class="chip m">HTML</span>
+          <p class="note" style="margin:9px 0 0">Python libraries: NumPy, Pandas, Matplotlib, Scikit-learn, Seaborn, SciPy, Flask, BeautifulSoup, Requests, SQLAlchemy.</p>
+        </div>
+      </div>
+      <div class="skill-row">
+        <h3>Databases &amp; Warehouses</h3>
+        <div class="chips">
+          <span class="chip s">Oracle</span><span class="chip s">SQL Server</span><span class="chip s">PostgreSQL</span><span class="chip s">MySQL</span><span class="chip s">BigQuery</span><span class="chip s">Snowflake</span><span class="chip s">AWS Redshift</span><span class="chip s">MongoDB</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <h3>Cloud &amp; ETL</h3>
+        <div class="chips">
+          <span class="chip o">AWS</span><span class="chip o">EC2</span><span class="chip o">S3</span><span class="chip o">Lambda</span><span class="chip o">Glue</span><span class="chip o">Athena</span><span class="chip o">Azure</span><span class="chip o">Databricks</span><span class="chip o">Kafka</span><span class="chip o">Airflow</span><span class="chip o">Spark</span><span class="chip o">dbt</span><span class="chip o">SSIS</span><span class="chip o">Alteryx</span>
+        </div>
+        <p class="note" style="margin:9px 0 0">AWS: EC2, S3, Lambda, Glue, Athena.</p>
+      </div>
+      <div class="skill-row">
+        <h3>BI &amp; Tools</h3>
+        <div class="chips">
+          <span class="chip l">Power BI (DAX)</span><span class="chip l">Tableau</span><span class="chip l">AWS QuickSight</span><span class="chip l">SSRS</span><span class="chip l">Excel</span><span class="chip l">Salesforce</span><span class="chip l">SharePoint</span><span class="chip l">Git</span><span class="chip l">GitHub</span><span class="chip l">JIRA</span><span class="chip l">Bitbucket</span><span class="chip l">Power Automate</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <h3>Analytics</h3>
+        <div class="chips">
+          <span class="chip y">Data Modeling</span><span class="chip y">Statistical Analysis</span><span class="chip y">KPIs</span><span class="chip y">A/B Testing</span><span class="chip y">Pipelines</span><span class="chip y">Data Storytelling</span><span class="chip y">Google Analytics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="page" id="page-education">
+
+  <!-- ================= CERTIFICATIONS + EDUCATION ================= -->
+  <section>
+    <div class="duo">
+      <div id="certifications">
+        <div class="sec-head"><span class="dot" style="background:#f5c542"></span><h2>Certifications</h2></div>
+        <div class="card">
+          <div class="cert"><div class="medal" style="background:var(--pink)">&#127941;</div><div><b>SQL Associate Certificate</b><span>DataCamp</span></div></div>
+          <div class="cert"><div class="medal" style="background:var(--lav)">&#127941;</div><div><b>Google Advanced Data Analytics</b><span>Coursera</span></div></div>
+          <div class="cert"><div class="medal" style="background:var(--sky)">&#127941;</div><div><b>Power BI in Data Analytics</b><span>Forage</span></div></div>
+        </div>
+      </div>
+      <div id="education">
+        <div class="sec-head"><span class="dot" style="background:#ffab7a"></span><h2>Education</h2></div>
+        <div class="card">
+          <div class="edu-item">
+            <b>Indiana University Bloomington</b>
+            <div class="deg">Master of Science in Data Science</div>
+            <div class="when">Aug 2023 – May 2025 &bull; Bloomington, IN, USA</div>
+            <p class="note" style="margin:8px 0 2px"><strong>Relevant Coursework:</strong></p>
+            <div class="chips">
+              <span class="chip m">Machine Learning</span><span class="chip m">Big Data</span><span class="chip m">Cloud Computing</span><span class="chip m">Data Analysis</span><span class="chip m">Databases</span><span class="chip m">Data Visualization</span>
+            </div>
+          </div>
+          <div class="edu-item">
+            <b>Jain University</b>
+            <div class="deg">Bachelor of Technology in Aeronautical Engineering</div>
+            <div class="when">Aug 2018 – Jul 2022 &bull; Bangalore, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var pages = {};
+  var pageEls = document.querySelectorAll('.page');
+  for (var i = 0; i < pageEls.length; i++) {
+    pages[pageEls[i].id.replace('page-', '')] = pageEls[i];
+  }
+  var tabs = document.querySelectorAll('.tab-btn');
+  function showPage(name) {
+    if (!pages[name]) name = 'summary';
+    for (var key in pages) pages[key].classList.toggle('active', key === name);
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-page') === name;
+      tabs[i].classList.toggle('active', on);
+      tabs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (window.history && history.replaceState) history.replaceState(null, '', '#' + name);
+    window.scrollTo(0, 0);
+  }
+  for (var t = 0; t < tabs.length; t++) {
+    tabs[t].addEventListener('click', function () { showPage(this.getAttribute('data-page')); });
+  }
+  var splits = document.querySelectorAll('.split');
+  for (var s = 0; s < splits.length; s++) {
+    (function (split) {
+      var btns = split.querySelectorAll('.side-btn');
+      var panels = split.querySelectorAll('.detail .panel');
+      for (var b = 0; b < btns.length; b++) {
+        (function (btn, idx) {
+          btn.addEventListener('click', function () {
+            for (var x = 0; x < btns.length; x++) {
+              btns[x].classList.toggle('active', x === idx);
+              btns[x].setAttribute('aria-pressed', x === idx ? 'true' : 'false');
+            }
+            for (var y = 0; y < panels.length; y++) panels[y].classList.toggle('active', y === idx);
+            var panel = panels[idx];
+            if (panel) {
+              var rect = panel.getBoundingClientRect();
+              var stacked = window.innerWidth <= 860;
+              if (stacked || rect.top < 90 || rect.top > window.innerHeight) {
+                var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+              }
+            }
+          });
+        })(btns[b], b);
+      }
+    })(splits[s]);
+  }
+  var start = (location.hash || '').replace('#', '');
+  if (start === 'certifications' || start === 'education') start = 'education';
+  if (pages[start]) showPage(start);
+})();
+</script>
+</body>
+</html>
